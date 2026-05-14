@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Acura AI</title>
+
+<meta name="google-site-verification" content="LqmiQ6S2nlCh2lLlw5NG7MCznG05QB65Xmwjz1G_xwI" />
+
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wpj2ey28km");
+</script>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #111;
+      overflow-x: hidden;
+      background: #f8fafc; 
+    }
+
+    /* 🌈 DYNAMIC GLASSY BACKGROUND BLOBS */
+    .blob-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(120deg, #ffffff, #eef1ff, #f6f7ff);
+    }
+
+    .blob {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, rgba(0,122,255,0.2), rgba(175,82,222,0.2));
+      filter: blur(80px);
+      border-radius: 50%;
+      animation: move 20s infinite alternate;
+    }
+
+    .blob-1 { top: -10%; left: -10%; }
+    .blob-2 { bottom: -10%; right: -10%; background: linear-gradient(135deg, rgba(175,82,222,0.2), rgba(0,122,255,0.2)); animation-delay: -5s; }
+
+    @keyframes move {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(100px, 100px) scale(1.1); }
+    }
+
+    /* 💎 NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #111;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: 0.3s;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.6);
+      transform: translateY(-2px);
+    }
+
+    /* 💖 GLASSY GIFT BUTTON */
+    .gift-btn {
+      background: rgba(255, 105, 180, 0.25) !important;
+      color: #d81b60 !important;
+      border: 1px solid rgba(255, 105, 180, 0.5) !important;
+      font-weight: 700 !important;
+    }
+
+    .gift-btn:hover {
+      background: rgba(255, 105, 180, 0.45) !important;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2) !important;
+}
+
+section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 120px 20px 80px;
+      box-sizing:border-box;
+    }
+
+#aboutSection{
+min-height:70vh;
+padding-bottom:20px;
+}
+
+footer{
+margin-top:0 !important;
+}
+
+    /* 🔥 HERO */
+    .hero { padding-top: 140px; }
+
+    .hero-title {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #007aff, #af52de);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #555;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .hero-buttons button {
+      padding: 12px 22px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: 0.3s;
+    }
+
+    /* 💎 CARDS */
+    .cards {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08), inset 0 2px 2px rgba(255,255,255,0.8);
+      padding: 30px;
+      border-radius: 25px;
+      width: 270px;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* FORM INPUT STYLES */
+    .input-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .input-group input, .input-group textarea, .input-group select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+      background: rgba(255,255,255,0.6);
+      font-family: inherit;
+      box-sizing: border-box;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ✨ SCROLL ANIMATION */
+    .hidden { opacity: 0; transform: translateY(50px); transition: 1s ease; }
+    .show { opacity: 1; transform: translateY(0); }
+    .hidden-page { display: none; }
+    .active { display: flex; }
+
+  </style>
+</head>
+
+<body>
+
+<div class="blob-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+</div>
+
+<div class="navbar">
+  <div>⚡ Acura AI</div>
+  <div class="nav-links">
+    <a onclick="showHome()">Home</a>
+    <a onclick="showFeatures()">Features</a>
+    <a onclick="scrollToAbout()">About</a>
+<a onclick="showFeedbackForm()">Feedback</a>
+
+<a onclick="showDonatePopup()" class="gift-btn">
+Gift 💖
+</a>
+
+  </div>
+</div>
+
+<div id="homePage">
+  <section class="hero hidden">
+    <h1 class="hero-title">Build Your Future<br><span>with AI</span></h1>
+    <p class="hero-sub">Create, improve, and optimize your resume using AI that understands real hiring standards.</p>
+    <div class="hero-buttons">
+      <button onclick="showFeatures()">Get Started</button>
+      <button onclick="scrollToAbout()">Learn More</button>
+    </div>
+  </section>
+
+  <section class="hidden">
+    <h1>How can we help you?</h1>
+    <div class="cards">
+      <div class="card" onclick="showFeatures(); showImproveForm();">Improve your resume</div>
+      <div class="card" onclick="showFeatures(); showCreateForm();">Create perfect job resume</div>
+    </div>
+  </section>
+
+  <section id="aboutSection" class="hidden">
+    <h1>About Us</h1>
+    <p style="max-width: 700px; line-height: 1.6; color: #555;">
+      Viper AI helps people unlock better opportunities. Our platform uses AI to analyze and improve resumes to match real job requirements. Simple. Smart. Powerful.
+    </p>
+  </section>
+</div>
+
+
+<div id="feedbackForm"
+style="
+display:none;
+width:100%;
+max-width:500px;
+margin:120px auto 60px;
+">
+
+<h1 style="text-align:center;">
+Send Feedback
+</h1>
+
+<div class="card"
+style="
+width:100%;
+cursor:default;
+text-align:left;
+">
+
+<div class="input-group">
+<label>Your Name</label>
+
+<input
+type="text"
+id="feedbackName"
+placeholder="John Doe">
+</div>
+
+<div class="input-group">
+<label>Your Email</label>
+
+<input
+type="email"
+id="feedbackEmail"
+placeholder="john@gmail.com">
+</div>
+
+<div class="input-group">
+<label>Your Feedback</label>
+
+<textarea
+id="feedbackText"
+rows="5"
+placeholder="Tell us what to improve..."></textarea>
+</div>
+
+<button
+onclick="sendFeedback()"
+style="
+width:100%;
+padding:15px;
+border-radius:15px;
+border:none;
+background:#007aff;
+color:white;
+font-weight:bold;
+cursor:pointer;
+">
+
+Send Feedback 💬
+
+</button>
+
+<p
+onclick="showHome()"
+style="
+text-align:center;
+cursor:pointer;
+color:#555;
+font-size:14px;
+margin-top:15px;
+">
+
+← Back Home
+
+</p>
+
+</div>
+
+</div>
+
+
+<section id="featuresPage" class="hidden-page">
+  <div id="toolSelection">
+    <h1>Choose your option</h1>
+    <div class="cards">
+      <div class="card" onclick="showImproveForm()">Improve Resume Tool</div>
+      <div class="card" onclick="showCreateForm()">Create Resume Tool</div>
+    </div>
+  </div>
+
+  <div id="improveResumeForm" style="display: none; width: 100%; max-width: 500px;">
+    <h1>Refine Your Resume</h1>
+    <div class="card" style="width: 100%; cursor: default; text-align: left;">
+      <div class="input-group">
+        <label>Paste Current Resume Text</label>
+        <textarea id="currentResume" rows="5" placeholder="Paste your existing resume content here..."></textarea>
+      </div>
+      <div class="input-group">
+        <label>Target Job / Industry</label>
+        <input type="text" id="targetJob" placeholder="e.g. Data Analyst">
+      </div>
+      <div class="input-group">
+        <label>What should AI focus on?</label>
+        <select id="focusArea">
+          <option value="grammar">Grammar & Tone</option>
+          <option value="ats">ATS Optimization (Keywords)</option>
+          <option value="impact">Stronger Action Verbs</option>
+          <option value="all">Complete Overhaul</option>
+        </select>
+      </div>
+      <button id="improveBtn" onclick="improveAI()" style="width: 100%; padding: 15px; border-radius: 15px; border: none; background: #af52de; color: white; font-weight: bold; cursor: pointer;">Optimize Resume 🚀</button>
+      <p onclick="backToTools()" style="text-align: center; cursor: pointer; color: #555; font-size: 14px; margin-top: 15px;">← Back to tools</p>
+    </div>
+  </div>
+
+  <div id="createResumeForm" style="display: none; width: 100%; max-width: 500px;">
+    <h1>Create Your Resume</h1>
+    <div class="card" style="width: 100%; cursor: default; text-align: left;">
+        <div class="input-group">
+<label>Full Name</label>
+<input type="text" id="fullName" placeholder="John Doe">
+</div>
+
+<div class="input-group">
+<label>Age</label>
+<input type="number" id="age" placeholder="21">
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="text" id="phone" placeholder="+91 9876543210">
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email" placeholder="john@gmail.com">
+</div>
+
+<div class="input-group">
+<label>Date of Birth</label>
+<input type="date" id="dob">
+</div>
+
+<div class="input-group">
+<label>Target Job Title</label>
+<input type="text" id="jobTitle" placeholder="e.g. Graphic Designer">
+</div>
+
+<div class="input-group">
+<label>Experience Level</label>
+
+<select id="expLevel">
+<option value="entry">Entry Level</option>
+<option value="mid">Mid-Level</option>
+<option value="senior">Senior Level</option>
+</select>
+
+</div>
+
+<div class="input-group">
+<label>Skills & Software</label>
+
+<textarea
+id="skills"
+rows="3"
+placeholder="React, Photoshop, SQL..."></textarea>
+
+</div>
+
+<div class="input-group">
+<label>Top Achievements</label>
+
+<textarea
+id="achievements"
+rows="3"
+placeholder="Managed a team, increased efficiency by 15%..."></textarea>
+
+</div>
+
+<div class="input-group">
+<label>What job are you applying for?</label>
+
+<input
+type="text"
+id="targetRole"
+placeholder="e.g. Frontend Developer at Google">
+</div>
+
+<button
+id="createBtn"
+onclick="generateAI()"
+style="
+width:100%;
+padding:15px;
+border-radius:15px;
+border:none;
+background:#007aff;
+color:white;
+font-weight:bold;
+cursor:pointer;
+">
+
+Generate with AI ⚡
+
+</button>
+
+<p
+onclick="backToTools()"
+style="
+text-align:center;
+cursor:pointer;
+color:#555;
+font-size:14px;
+margin-top:15px;
+">
+
+← Back to tools
+
+</p>
+
+</div>
+</div>
+
+  <div id="aiResult" style="display: none; width: 100%; max-width: 650px; margin-top: 40px;">
+    <h1>Viper AI Result</h1>
+    <div class="card" style="width: 100%; cursor: default; text-align: left;">
+      <div id="aiContent" style="white-space: pre-wrap; font-size: 15px; line-height: 1.6; color: #333;"></div>
+      
+<div style="
+display:flex;
+gap:12px;
+margin-top:20px;
+flex-wrap:wrap;
+">
+
+<button onclick="downloadPDF()" style="
+padding:12px 18px;
+border-radius:14px;
+border:none;
+background:#007aff;
+color:white;
+font-weight:bold;
+cursor:pointer;
+">
+Download PDF 🖨️
+</button>
+
+<button onclick="downloadTXT()" style="
+padding:12px 18px;
+border-radius:14px;
+border:none;
+background:#111;
+color:white;
+font-weight:bold;
+cursor:pointer;
+">
+Download TXT 📄
+</button>
+
+</div>
+
+      <div style="margin-top: 25px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px;">
+        <div class="input-group">
+            <label>Ask AI to edit or refine this result</label>
+            <textarea id="refineInput" rows="2" placeholder="e.g. 'Make it shorter' or 'More professional'"></textarea>
+        </div>
+        <button id="refineBtn" onclick="refineAI()" style="width: 100%; padding: 12px; border-radius: 12px; border: none; background: #007aff; color: white; font-weight: bold; cursor: pointer;">Refine Result ✨</button>
+      </div>
+
+      <button onclick="backToTools()" style="width: 100%; margin-top: 15px; padding: 12px; border-radius: 12px; border: none; background: #111; color: white; font-weight: bold; cursor: pointer;">Done / Back to Tools</button>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// --- CONFIG ---
+const API_KEY = "AIzaSyB2joV0v8kAHXBh-O6g7suIaPdOmHbacEw"; 
+
+// --- NAVIGATION ---
+function showFeatures() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("featuresPage").style.display = "flex";
+  document.getElementById("featuresPage").classList.add("active");
+  backToTools();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showHome() {
+
+document.getElementById("homePage").style.display =
+"block";
+
+document.getElementById("featuresPage").style.display =
+"none";
+
+document.getElementById("feedbackForm").style.display =
+"none";
+
+document.getElementById("featuresPage").classList.remove("active");
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+function scrollToAbout() {
+  showHome();
+  setTimeout(() => { document.getElementById("aboutSection").scrollIntoView({ behavior: "smooth" }); }, 100);
+}
+
+function showCreateForm() {
+  document.getElementById("toolSelection").style.display = "none";
+  document.getElementById("createResumeForm").style.display = "block";
+  document.getElementById("improveResumeForm").style.display = "none";
+  document.getElementById("aiResult").style.display = "none";
+}
+
+function showImproveForm() {
+  document.getElementById("toolSelection").style.display = "none";
+  document.getElementById("improveResumeForm").style.display = "block";
+  document.getElementById("createResumeForm").style.display = "none";
+  document.getElementById("aiResult").style.display = "none";
+}
+
+function backToTools() {
+  document.getElementById("toolSelection").style.display = "block";
+  document.getElementById("createResumeForm").style.display = "none";
+  document.getElementById("improveResumeForm").style.display = "none";
+  document.getElementById("aiResult").style.display = "none";
+}
+
+// --- AI CORE LOGIC (STABLE 2026) ---
+async function callViper(prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${API_KEY}`;
+  
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+
+    const data = await response.json();
+    if (data.error) return `❌ Error: ${data.error.message}`;
+    return data.candidates[0].content.parts[0].text;
+  } catch (err) {
+    return "❌ Connection Failed. Check your network.";
+  }
+}
+
+async function generateAI() {
+
+const btn = document.getElementById("createBtn");
+
+const title = document.getElementById("jobTitle").value;
+
+const targetRole =
+document.getElementById("targetRole").value;
+
+const level = document.getElementById("expLevel").value;
+
+const skills = document.getElementById("skills").value;
+
+const ach = document.getElementById("achievements").value;
+
+  if(!title) return alert("Please enter a job title!");
+  btn.innerText = "Viper is thinking... 🧠";
+  btn.disabled = true;
+
+const prompt = `
+You are a professional resume writer.
+
+Create a REAL complete ATS-friendly resume.
+
+IMPORTANT RULES:
+- DO NOT explain anything
+- DO NOT give tips
+- DO NOT say "Here is your resume"
+- DO NOT give placeholders
+- DO NOT give instructions
+- ONLY output the final completed resume
+
+Make the resume look professional and realistic.
+
+Use proper sections like:
+NAME
+CONTACT INFO
+PERSONAL INFO 
+PROFESSIONAL SUMMARY
+SKILLS
+EXPERIENCE
+EDUCATION
+CERTIFICATIONS
+ACHIEVEMENTS
+NEVER ADD ANY EXTRA SKILL OR ANYTHING WRONG OR EXTRA WHICH USER DIDNT ADD
+
+- NEVER make up fake personal information
+- NEVER fabricate work history
+- NEVER invent education details
+- NEVER invent certifications
+
+Personal Details:
+
+Full Name:
+${document.getElementById("fullName").value}
+
+Age:
+${document.getElementById("age").value}
+
+Phone:
+${document.getElementById("phone").value}
+
+Email:
+${document.getElementById("email").value}
+
+DOB:
+${document.getElementById("dob").value}
+
+Target Job:
+${title}
+
+Experience Level:
+${level}
+
+Skills:
+${skills}
+
+Achievements:
+${ach}
+
+Target Role Applying For:
+${targetRole}
+
+Target Job:
+${title}
+
+DO NOT invent fake companies, fake degrees, fake certifications, fake years, fake achievements, or fake work experience.
+
+If information is missing:
+- leave the section short
+- only use details explicitly given by the user.
+`;
+
+const result = await callViper(prompt);
+
+displayResult(result);
+
+btn.innerText = "Generate with AI ⚡";
+
+btn.disabled = false;
+}
+async function refineAI() {
+    const btn = document.getElementById("refineBtn");
+    const currentResult = document.getElementById("aiContent").innerText;
+    const instruction = document.getElementById("refineInput").value;
+
+    if(!instruction) return alert("Please enter instructions!");
+
+    btn.innerText = "Refining... 🪄";
+    btn.disabled = true;
+
+    const prompt = `Previous result: "${currentResult}". \n\n User instruction for refinement: "${instruction}". Rewrite the content accordingly.`;
+    const result = await callViper(prompt);
+
+    document.getElementById("aiContent").innerText = result;
+    document.getElementById("refineInput").value = ""; 
+    btn.innerText = "Refine Result ✨";
+    btn.disabled = false;
+}
+
+function displayResult(content) {
+  document.getElementById("createResumeForm").style.display = "none";
+  document.getElementById("improveResumeForm").style.display = "none";
+  document.getElementById("aiResult").style.display = "block";
+  document.getElementById("aiContent").innerText = content;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+  });
+  document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+});
+
+function downloadTXT(){
+
+const text =
+document.getElementById("aiContent").innerText;
+
+const blob =
+new Blob([text],{
+type:"text/plain"
+});
+
+const link =
+document.createElement("a");
+
+link.href =
+URL.createObjectURL(blob);
+
+link.download =
+"AcuraAI_Resume.txt";
+
+link.click();
+
+}
+
+function downloadPDF(){
+
+const text =
+document.getElementById("aiContent").innerText;
+
+const win =
+window.open("","","width=900,height=700");
+
+win.document.write(`
+<html>
+
+<head>
+
+<title>Resume</title>
+
+<style>
+
+body{
+font-family:Arial;
+padding:40px;
+line-height:1.8;
+white-space:pre-wrap;
+}
+
+</style>
+
+</head>
+
+<body>
+
+${text}
+
+</body>
+
+</html>
+`);
+
+win.document.close();
+
+win.print();
+
+}
+/* PASTE HERE ↓↓↓ */
+
+function showFeedbackForm(){
+
+document.getElementById("homePage").style.display =
+"none";
+
+document.getElementById("featuresPage").style.display =
+"none";
+
+document.getElementById("feedbackForm").style.display =
+"block";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+async function sendFeedback(){
+
+const name =
+document.getElementById("feedbackName").value;
+
+const email =
+document.getElementById("feedbackEmail").value;
+
+const feedback =
+document.getElementById("feedbackText").value;
+
+if(!name || !email || !feedback){
+
+return alert(
+"Please fill all feedback fields!"
+);
+
+}
+
+try{
+
+const response = await fetch(
+"https://formspree.io/f/mgodqlep",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+name:name,
+email:email,
+feedback:feedback
+})
+}
+);
+
+if(response.ok){
+
+alert(
+"Feedback submitted successfully 😭🔥"
+);
+
+document.getElementById("feedbackName").value = "";
+document.getElementById("feedbackEmail").value = "";
+document.getElementById("feedbackText").value = "";
+
+showHome();
+
+}else{
+
+alert(
+"Failed to send feedback ❌"
+);
+
+}
+
+}catch(err){
+
+alert(
+"Connection error ❌"
+);
+
+}
+
+}
+
+/* END */
+
+function showDonatePopup(){
+
+document.getElementById("donatePopup").style.display =
+"flex";
+
+}
+
+function closeDonatePopup(){
+
+document.getElementById("donatePopup").style.display =
+"none";
+
+}
+
+function openRazorpay(){
+
+const amount =
+document.getElementById("popupAmount").value;
+
+const currency =
+document.getElementById("currencySelect").value;
+
+if(!amount || amount <= 0){
+
+return alert(
+"Enter valid amount 😭🔥"
+);
+
+}
+
+const options = {
+
+key: "rzp_live_SotebdYi5ITXNS",
+
+amount: amount * 100,
+
+currency: currency,
+
+method: {
+upi: true
+},
+
+
+name: "Acura AI",
+
+description: "Support Acura AI 💖",
+
+image: "favicon.png",
+
+handler: function(response){
+
+alert(
+"Payment Successful 😭🔥"
+);
+
+console.log(response);
+
+closeDonatePopup();
+
+},
+
+theme: {
+color:"#007aff"
+}
+
+};
+
+const rzp =
+new Razorpay(options);
+
+rzp.open();
+
+}
+
+</script>
+
+
+<div id="donatePopup"
+style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(10px);
+z-index:9999;
+justify-content:center;
+align-items:center;
+">
+
+<div style="
+width:90%;
+max-width:400px;
+background:white;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+">
+
+<h2 style="margin-bottom:20px;">
+Support Acura AI 💖
+</h2>
+
+<input
+type="number"
+id="popupAmount"
+placeholder="Enter amount"
+style="
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid #ddd;
+margin-bottom:15px;
+font-size:16px;
+box-sizing:border-box;
+">
+
+<select
+id="currencySelect"
+style="
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid #ddd;
+margin-bottom:20px;
+font-size:16px;
+">
+
+<option value="USD">USD 🇺🇸</option>
+<option value="INR">INR 🇮🇳</option>
+<option value="EUR">EUR 🇪🇺</option>
+<option value="GBP">GBP 🇬🇧</option>
+
+</select>
+
+<button
+onclick="openRazorpay()"
+style="
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:#007aff;
+color:white;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+">
+
+Donate 💖
+
+</button>
+
+<p
+onclick="closeDonatePopup()"
+style="
+margin-top:15px;
+cursor:pointer;
+color:#666;
+font-size:14px;
+">
+
+Cancel
+
+</p>
+
+</div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<footer style="
+padding:40px 20px;
+text-align:center;
+color:#666;
+font-size:14px;
+margin-top:60px;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.25);
+border-top:1px solid rgba(255,255,255,0.4);
+">
+
+<p>
+© 2026 Acura AI. All rights reserved.
+</p>
+
+<p style="margin-top:10px;">
+Founded by GJ
+</p>
+
+<div style="
+margin-top:15px;
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+">
+
+<a href="privacy.html" style="color:#007aff;text-decoration:none;">
+Privacy Policy
+</a>
+
+<a href="terms.html" style="color:#007aff;text-decoration:none;">
+Terms & Conditions
+</a>
+
+</div>
+
+</footer>
+
+
+</body>
+</html>
